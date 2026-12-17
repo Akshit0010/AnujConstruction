@@ -163,41 +163,17 @@ export default function PartnerWithUsPage() {
           <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-2.5">
             <button
               type="button"
-              onClick={() => selectPortalIntent('vendor_credentials')}
-              className="inline-flex items-center gap-1.5 bg-[#F59E0B] hover:bg-[#D97706] text-[#0B1F3A] font-bold text-xs px-4 py-3 rounded-sm transition-colors cursor-pointer"
-            >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>Request Vendor Credentials</span>
-            </button>
-            <button
-              type="button"
               onClick={() => selectPortalIntent('tender')}
-              className="inline-flex items-center gap-1.5 border border-white/40 hover:bg-white/10 text-white font-semibold text-xs px-4 py-3 rounded-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-[#F59E0B] hover:bg-[#D97706] text-[#0B1F3A] font-bold text-xs px-5 py-3 rounded-sm transition-colors cursor-pointer"
             >
-              <FileSpreadsheet className="h-3.5 w-3.5 text-[#F59E0B]" />
+              <FileSpreadsheet className="h-3.5 w-3.5" />
               <span>Invite Us for a Tender</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => selectPortalIntent('tender', true)}
-              className="inline-flex items-center gap-1.5 border border-white/40 hover:bg-white/10 text-white font-semibold text-xs px-4 py-3 rounded-sm transition-colors cursor-pointer"
-            >
-              <UploadCloud className="h-3.5 w-3.5 text-[#F59E0B]" />
-              <span>Submit Your BOQ</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => selectPortalIntent('partnership')}
-              className="inline-flex items-center gap-1.5 border border-white/40 hover:bg-white/10 text-white font-semibold text-xs px-4 py-3 rounded-sm transition-colors cursor-pointer"
-            >
-              <Handshake className="h-3.5 w-3.5 text-[#F59E0B]" />
-              <span>Discuss Subcontracting Opportunities</span>
             </button>
             <a
               href={profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-[#F59E0B] text-[#F59E0B] hover:bg-[#F59E0B] hover:text-[#0B1F3A] font-bold text-xs px-4 py-3 rounded-sm transition-colors"
+              className="inline-flex items-center gap-1.5 border border-[#F59E0B] text-[#F59E0B] hover:bg-[#F59E0B] hover:text-[#0B1F3A] font-bold text-xs px-5 py-3 rounded-sm transition-colors"
             >
               <FileDown className="h-3.5 w-3.5" />
               <span>Download Company Profile</span>

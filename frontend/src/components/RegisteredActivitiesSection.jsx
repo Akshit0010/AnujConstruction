@@ -10,11 +10,9 @@ import {
   FileDown,
   FileSpreadsheet,
   Hammer,
-  Handshake,
   HardHat,
   PackageCheck,
   ShieldCheck,
-  UploadCloud,
   Wrench,
 } from 'lucide-react';
 import { useSite } from '../context/SiteContext';
@@ -182,20 +180,6 @@ export default function RegisteredActivitiesSection({
               <FileSpreadsheet className="h-3.5 w-3.5" />
               <span>Invite Us for a Tender</span>
             </Link>
-            <Link
-              to="/partner-with-us?type=vendor_credentials"
-              className="inline-flex items-center gap-1.5 bg-[#0B1F3A] hover:bg-[#153159] text-white text-xs font-bold uppercase tracking-wider px-4 py-3 rounded-sm transition-colors"
-            >
-              <ShieldCheck className="h-3.5 w-3.5 text-[#F59E0B]" />
-              <span>Request Vendor Credentials</span>
-            </Link>
-            <Link
-              to="/partner-with-us?intent=boq"
-              className="inline-flex items-center gap-1.5 border border-slate-300 hover:border-[#0B1F3A] text-[#0B1F3A] text-xs font-bold uppercase tracking-wider px-4 py-3 rounded-sm transition-colors"
-            >
-              <UploadCloud className="h-3.5 w-3.5 text-[#F59E0B]" />
-              <span>Submit Your BOQ</span>
-            </Link>
             <a
               href={profileUrl}
               target="_blank"
@@ -205,13 +189,6 @@ export default function RegisteredActivitiesSection({
               <FileDown className="h-3.5 w-3.5 text-[#F59E0B]" />
               <span>Download Company Profile</span>
             </a>
-            <Link
-              to="/partner-with-us?intent=subcontracting"
-              className="inline-flex items-center gap-1.5 border border-slate-300 hover:border-[#0B1F3A] text-[#0B1F3A] text-xs font-bold uppercase tracking-wider px-4 py-3 rounded-sm transition-colors"
-            >
-              <Handshake className="h-3.5 w-3.5 text-[#F59E0B]" />
-              <span>Discuss Subcontracting Opportunities</span>
-            </Link>
           </div>
         )}
       </div>

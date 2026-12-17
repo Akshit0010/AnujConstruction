@@ -785,25 +785,6 @@ export default function HomePage() {
                   <FileSpreadsheet className="h-3.5 w-3.5 text-[#F59E0B]" />
                   <span>Invite Us for a Tender</span>
                 </Link>
-                <Link
-                  to="/partner-with-us?intent=boq"
-                  className="inline-flex items-center gap-1.5 bg-[#F59E0B] hover:bg-[#D97706] text-[#0B1F3A] text-xs font-bold px-3.5 py-2.5 rounded-sm transition-colors"
-                >
-                  <span>Submit Your BOQ</span>
-                </Link>
-                <Link
-                  to="/credentials#request"
-                  className="inline-flex items-center gap-1.5 border border-slate-300 bg-white hover:border-[#0B1F3A] text-[#0B1F3A] text-xs font-semibold px-3.5 py-2.5 rounded-sm transition-colors"
-                >
-                  <span>Request Vendor Credentials</span>
-                </Link>
-                <Link
-                  to="/partner-with-us"
-                  className="inline-flex items-center gap-1.5 border border-slate-300 bg-white hover:border-[#0B1F3A] text-[#0B1F3A] text-xs font-semibold px-3.5 py-2.5 rounded-sm transition-colors"
-                >
-                  <Handshake className="h-3.5 w-3.5 text-[#F59E0B]" />
-                  <span>Discuss Subcontracting Opportunities</span>
-                </Link>
                 <a
                   href={profileUrl}
                   target="_blank"

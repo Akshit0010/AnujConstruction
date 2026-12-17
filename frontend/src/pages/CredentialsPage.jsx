@@ -98,20 +98,13 @@ export default function CredentialsPage() {
             </p>
           </div>
           <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
-            <Link
-              to="/partner-with-us?type=vendor_credentials"
-              className="group inline-flex items-center gap-2 bg-[#F59E0B] hover:bg-[#D97706] text-[#0B1F3A] font-bold text-xs uppercase tracking-wider px-5 py-3.5 rounded-sm transition-colors"
-            >
-              <span>Request Vendor Credentials</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
             <a
               href={profileUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-white/35 text-white hover:bg-white/10 font-bold text-xs uppercase tracking-wider px-4 py-3.5 rounded-sm transition-colors"
+              className="inline-flex items-center gap-2 border border-[#F59E0B] bg-[#F59E0B] hover:bg-[#D97706] text-[#0B1F3A] font-bold text-xs uppercase tracking-wider px-5 py-3.5 rounded-sm transition-colors"
             >
-              <FileDown className="h-4 w-4 text-[#F59E0B]" />
+              <FileDown className="h-4 w-4" />
               <span>Download Company Profile</span>
             </a>
           </div>
@@ -456,15 +449,6 @@ export default function CredentialsPage() {
                 stored securely off public directories and shared upon formal vendor onboarding
                 requests from EPC procurement teams.
               </p>
-              <div className="mt-5 flex flex-wrap gap-2.5">
-                <Link
-                  to="/partner-with-us?type=vendor_credentials"
-                  className="inline-flex items-center gap-1.5 bg-[#F59E0B] hover:bg-[#D97706] text-[#0B1F3A] text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-sm transition-colors"
-                >
-                  <span>Request Vendor Credentials</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
             </article>
           </div>
 
@@ -479,12 +463,12 @@ export default function CredentialsPage() {
               and financial records remain stored securely in private access-controlled storage.
               Procurement departments may submit a formal{' '}
               <Link
-                to="/partner-with-us?type=vendor_credentials"
+                to="/partner-with-us"
                 className="font-bold text-[#0B1F3A] underline"
               >
-                Request Vendor Credentials
+                vendor onboarding enquiry
               </Link>{' '}
-              enquiry for verified onboarding packets.
+              for verified packets.
             </p>
           </div>
 
