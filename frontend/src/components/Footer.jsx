@@ -10,7 +10,7 @@ export default function Footer() {
     settings.phone_number || settings.email || settings.office_address
   );
 
-  const profileUrl = settings.company_profile_pdf_url || '/api/company-profile.pdf';
+  const profileUrl = settings.company_profile_pdf_url || '/ANUJ_CONSTRUCTION_Company_Profile.pdf';
 
   return (
     <footer className="bg-[#0B1F3A] text-slate-300 border-t border-slate-800">

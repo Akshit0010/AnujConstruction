@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/((?!api/|media/|django-static/|django-admin/|site-photos/|images/|assets/|sitemap\\.xml|robots\\.txt).*)",
+      "source": "/((?!api/|media/|django-static/|django-admin/|site-photos/|images/|assets/|ANUJ_CONSTRUCTION_Company_Profile\\.pdf|sitemap\\.xml|robots\\.txt).*)",
       "destination": "/index.html"
     }
   ]

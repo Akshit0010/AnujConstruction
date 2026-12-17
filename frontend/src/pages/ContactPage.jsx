@@ -25,7 +25,7 @@ export default function ContactPage() {
   const preselectedService = searchParams.get('service') || '';
   const preselectedScope = searchParams.get('scope') || '';
 
-  const profileUrl = settings.company_profile_pdf_url || '/api/company-profile.pdf';
+  const profileUrl = settings.company_profile_pdf_url || '/ANUJ_CONSTRUCTION_Company_Profile.pdf';
 
   const hasPhone = cleanDigits(settings.phone_number).length >= 10;
   const whatsappDigits = cleanDigits(settings.whatsapp_number);

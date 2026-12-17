@@ -17,7 +17,7 @@ const DEFAULT_SETTINGS = {
     'Specializing in sewer pipelines, water pipelines, manhole construction and construction material supply.',
   hero_banner_url: '/images/hero-infrastructure.webp',
   company_logo_url: '',
-  company_profile_pdf_url: resolveMediaUrl('/api/company-profile.pdf'),
+  company_profile_pdf_url: '/ANUJ_CONSTRUCTION_Company_Profile.pdf',
   established_year: '2023',
   completed_projects_label: '1 Completed Project',
   ongoing_projects_label: '1 Ongoing Project',

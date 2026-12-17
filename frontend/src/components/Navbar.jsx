@@ -37,7 +37,7 @@ export default function Navbar() {
 
   const isHome = location.pathname === '/';
   const transparentOverHero = isHome && !scrolled && !mobileOpen;
-  const profileUrl = settings.company_profile_pdf_url || '/api/company-profile.pdf';
+  const profileUrl = settings.company_profile_pdf_url || '/ANUJ_CONSTRUCTION_Company_Profile.pdf';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 48);

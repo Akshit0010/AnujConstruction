@@ -17,7 +17,7 @@ export default function PartnerWithUsPage() {
   const initialService = searchParams.get('service') || 'Tender Invitation';
   const initialScope = searchParams.get('scope') || '';
 
-  const profileUrl = settings.company_profile_pdf_url || '/api/company-profile.pdf';
+  const profileUrl = settings.company_profile_pdf_url || '/ANUJ_CONSTRUCTION_Company_Profile.pdf';
 
   const scrollToForm = () => {
     const el = document.getElementById('partner-enquiry-form');

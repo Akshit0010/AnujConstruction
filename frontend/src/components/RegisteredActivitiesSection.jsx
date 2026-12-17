@@ -57,7 +57,7 @@ export default function RegisteredActivitiesSection({
   const reduced = useReducedMotion();
   const sectionRef = useRef(null);
 
-  const profileUrl = settings.company_profile_pdf_url || '/api/company-profile.pdf';
+  const profileUrl = settings.company_profile_pdf_url || '/ANUJ_CONSTRUCTION_Company_Profile.pdf';
   const activities =
     Array.isArray(settings.registered_nic_activities) &&
     settings.registered_nic_activities.length > 0

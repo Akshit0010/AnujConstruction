@@ -90,7 +90,7 @@ export default function HomePage() {
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const reduced = useReducedMotion();
 
-  const profileUrl = settings.company_profile_pdf_url || '/api/company-profile.pdf';
+  const profileUrl = settings.company_profile_pdf_url || '/ANUJ_CONSTRUCTION_Company_Profile.pdf';
 
   useEffect(() => {
     api
