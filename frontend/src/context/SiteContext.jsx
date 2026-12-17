@@ -12,10 +12,10 @@ const DEFAULT_SETTINGS = {
   registered_office_summary: 'Baraut, Baghpat, Uttar Pradesh – 250611',
   company_positioning: 'Infrastructure Execution & Subcontracting Partner',
   tagline: 'Building Infrastructure. Engineering Progress.',
-  hero_headline: 'Your Trusted Partner in Infrastructure Execution',
+  hero_headline: 'Reliable Infrastructure & Pipeline Construction Solutions',
   hero_description:
-    'Specializing in Sewerage Networks, Water Supply Pipelines, Manhole Construction and Underground Infrastructure Execution.',
-  hero_banner_url: '/site-photos/IMG_20231125_110509.webp',
+    'Specializing in sewer pipelines, water pipelines, manhole construction and construction material supply.',
+  hero_banner_url: '/images/hero-infrastructure.webp',
   company_logo_url: '',
   company_profile_pdf_url: resolveMediaUrl('/api/company-profile.pdf'),
   established_year: '2023',

@@ -30,12 +30,12 @@ class SiteSettings(models.Model):
     )
     hero_headline = models.CharField(
         max_length=200,
-        default='Your Trusted Partner in Infrastructure Execution',
+        default='Reliable Infrastructure & Pipeline Construction Solutions',
     )
     hero_description = models.TextField(
         default=(
-            'Specializing in Sewerage Networks, Water Supply Pipelines, Manhole '
-            'Construction and Underground Infrastructure Execution.'
+            'Specializing in sewer pipelines, water pipelines, manhole construction '
+            'and construction material supply.'
         )
     )
     hero_banner = models.ImageField(

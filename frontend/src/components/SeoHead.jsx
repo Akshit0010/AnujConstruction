@@ -5,14 +5,15 @@ export default function SeoHead({ title, description, path = '' }) {
   const { settings } = useSite();
 
   useEffect(() => {
-    const fullTitle = title
-      ? `${title} | ${settings.company_name}`
-      : `${settings.company_name} | ${settings.tagline}`;
+    const brandName = 'Anuj Construction';
+    const defaultTitle = 'Anuj Construction | Infrastructure & Pipeline Contractors';
+    const defaultDesc =
+      'Specialists in sewer and water pipelines, manhole construction and material supply. Delivering reliable infrastructure solutions since 2023.';
+
+    const fullTitle = title ? `${title} | ${brandName}` : defaultTitle;
     document.title = fullTitle;
 
-    const descText =
-      description ||
-      'Anuj Construction specializes in sewer pipeline construction, water supply pipeline installation, manhole construction, civil infrastructure development, and construction material supply in Uttar Pradesh, India.';
+    const descText = description || defaultDesc;
 
     const setMeta = (selector, attrName, attrVal, content) => {
       let tag = document.querySelector(selector);
@@ -24,12 +25,21 @@ export default function SeoHead({ title, description, path = '' }) {
       tag.setAttribute('content', content);
     };
 
-    const canonicalUrl = `${window.location.origin}${path || '/'}`;
+    const origin = window.location.origin;
+    const canonicalUrl = `${origin}${path || '/'}`;
+
     setMeta('meta[name="description"]', 'name', 'description', descText);
+    setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', brandName);
     setMeta('meta[property="og:title"]', 'property', 'og:title', fullTitle);
     setMeta('meta[property="og:description"]', 'property', 'og:description', descText);
     setMeta('meta[property="og:type"]', 'property', 'og:type', 'website');
     setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    setMeta(
+      'meta[property="og:image"]',
+      'property',
+      'og:image',
+      `${origin}/images/hero-infrastructure.webp`
+    );
 
     let canonicalTag = document.querySelector('link[rel="canonical"]');
     if (!canonicalTag) {
@@ -39,7 +49,7 @@ export default function SeoHead({ title, description, path = '' }) {
     }
     canonicalTag.setAttribute('href', canonicalUrl);
 
-    // Organization structured data (JSON-LD) without fabricated claims
+    // WebSite + Organization JSON-LD structured data for Google site name & sitelinks
     let script = document.getElementById('org-jsonld');
     if (!script) {
       script = document.createElement('script');
@@ -48,23 +58,33 @@ export default function SeoHead({ title, description, path = '' }) {
       document.head.appendChild(script);
     }
 
-    const orgSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: settings.company_name,
-      description: settings.hero_description,
-      foundingDate: settings.established_year || '2023',
-      areaServed: {
-        '@type': 'State',
-        name: 'Uttar Pradesh, India',
+    const structuredData = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: brandName,
+        alternateName: 'ANUJ CONSTRUCTION',
+        url: `${origin}/`,
       },
-      url: `${window.location.origin}${path || '/'}`,
-      ...(settings.email ? { email: settings.email } : {}),
-      ...(settings.phone_number ? { telephone: settings.phone_number } : {}),
-    };
-    script.textContent = JSON.stringify(orgSchema);
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: brandName,
+        legalName: settings.legal_name || 'ANUJ',
+        description: defaultDesc,
+        foundingDate: '2023-05-22',
+        logo: `${origin}/images/favicon.png`,
+        areaServed: {
+          '@type': 'State',
+          name: 'Uttar Pradesh, India',
+        },
+        url: canonicalUrl,
+        ...(settings.email ? { email: settings.email } : {}),
+        ...(settings.phone_number ? { telephone: settings.phone_number } : {}),
+      },
+    ];
+    script.textContent = JSON.stringify(structuredData);
   }, [title, description, path, settings]);
 
   return null;
 }
-

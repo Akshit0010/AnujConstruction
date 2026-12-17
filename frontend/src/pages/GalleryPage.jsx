@@ -216,9 +216,13 @@ export default function GalleryPage() {
                     <div className="absolute inset-0 bg-[#0B1F3A]/0 group-hover:bg-[#0B1F3A]/35 transition-colors flex items-center justify-center">
                       <ZoomIn className="h-7 w-7 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
                     </div>
-                    {item.is_placeholder && (
+                    {item.is_placeholder ? (
                       <span className="absolute top-3 left-3 bg-amber-100/95 text-amber-950 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm border border-amber-300">
                         Illustrative Placeholder
+                      </span>
+                    ) : (
+                      <span className="absolute top-3 left-3 bg-emerald-600/95 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-sm shadow-xs">
+                        Actual Project Photo
                       </span>
                     )}
                   </div>

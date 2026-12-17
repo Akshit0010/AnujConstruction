@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Clock, FileDown, Image as ImageIcon, MapPin } fr
 import { api } from '../api/client';
 import SeoHead from '../components/SeoHead';
 import { ClipRevealImage, SlideReveal } from '../components/motion/MotionPrimitives';
+import { FALLBACK_PROJECTS } from '../data/fallbackCatalog';
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
@@ -20,7 +21,15 @@ export default function ProjectDetailPage() {
         setProject(proj);
         setRelated(all.filter((item) => item.slug !== slug));
       })
-      .catch(() => setNotFound(true))
+      .catch(() => {
+        const fb = FALLBACK_PROJECTS.find((p) => p.slug === slug);
+        if (fb) {
+          setProject(fb);
+          setRelated(FALLBACK_PROJECTS.filter((p) => p.slug !== slug));
+        } else {
+          setNotFound(true);
+        }
+      })
       .finally(() => setLoading(false));
   }, [slug]);
 

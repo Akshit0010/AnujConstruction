@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { api } from '../api/client';
 import SeoHead from '../components/SeoHead';
+import { FALLBACK_SERVICES } from '../data/fallbackCatalog';
 
 export default function ServiceDetailPage() {
   const { slug } = useParams();
@@ -16,7 +17,18 @@ export default function ServiceDetailPage() {
     api
       .getService(slug)
       .then(setService)
-      .catch(() => setNotFound(true))
+      .catch(() => {
+        const found = FALLBACK_SERVICES.find((s) => s.slug === slug);
+        if (found) {
+          setService({
+            ...found,
+            full_description: found.short_description,
+            scope_of_work: [],
+          });
+        } else {
+          setNotFound(true);
+        }
+      })
       .finally(() => setLoading(false));
   }, [slug]);
 
@@ -73,12 +85,15 @@ export default function ServiceDetailPage() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-7 space-y-8">
-            <div className="rounded-sm overflow-hidden border border-slate-200 bg-[#07162B] flex justify-center">
+            <div className="relative rounded-sm overflow-hidden border border-slate-200 bg-[#07162B]">
               <img
                 src={service.image_url}
-                alt={service.title}
-                className="w-full max-w-[440px] aspect-[3/4] object-cover"
+                alt={`${service.title} — illustrative service visual`}
+                className="w-full aspect-[16/10] object-cover"
               />
+              <span className="absolute bottom-3 right-3 bg-[#0B1F3A]/85 text-slate-200 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-sm">
+                Illustrative Service Visual
+              </span>
             </div>
 
             <div>

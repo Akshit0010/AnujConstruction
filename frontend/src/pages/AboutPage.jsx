@@ -112,11 +112,26 @@ export default function AboutPage() {
 
             <SlideReveal
               direction="right"
-              className="lg:col-span-5 bg-[#F4F6F8] border border-slate-200 rounded-sm p-7 space-y-5"
+              className="lg:col-span-5 space-y-6"
             >
-              <h3 className="font-heading text-lg font-bold text-[#0B1F3A] border-b border-slate-200 pb-3">
-                Verified Corporate Facts
-              </h3>
+              <div className="bg-[#0B1F3A] rounded-sm overflow-hidden border border-slate-200 shadow-sm">
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <img
+                    src="/images/supporting-engineers.webp"
+                    alt="Illustrative civil engineers reviewing pipeline alignment drawings on construction site"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                  <span className="absolute bottom-2.5 right-2.5 bg-[#0B1F3A]/85 text-slate-200 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-sm">
+                    Illustrative Visual
+                  </span>
+                </div>
+              </div>
+
+              <div className="bg-[#F4F6F8] border border-slate-200 rounded-sm p-7 space-y-5">
+                <h3 className="font-heading text-lg font-bold text-[#0B1F3A] border-b border-slate-200 pb-3">
+                  Verified Corporate Facts
+                </h3>
               <dl className="space-y-4 text-sm">
                 <div className="flex justify-between gap-4">
                   <dt className="text-slate-500">Trade &amp; Legal Name</dt>
@@ -186,6 +201,7 @@ export default function AboutPage() {
                 >
                   View GST &amp; Udyam Credentials &rarr;
                 </Link>
+              </div>
               </div>
             </SlideReveal>
           </div>

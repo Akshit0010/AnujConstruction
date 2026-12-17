@@ -7,21 +7,21 @@ import { useSite } from '../context/SiteContext';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
-  { to: '/about', label: 'About Us' },
   {
-    to: '/expertise',
-    label: 'Our Expertise',
+    to: '/services',
+    label: 'Services',
     children: [
-      { to: '/expertise', label: 'All Technical Expertise' },
-      { to: '/services/sewer-pipeline-construction', label: 'Sewer Pipeline Construction' },
-      { to: '/services/water-supply-pipeline-construction', label: 'Water Supply Pipeline Construction' },
+      { to: '/services', label: 'All Infrastructure Services' },
+      { to: '/expertise', label: 'Technical Expertise & NIC Activities' },
+      { to: '/services/sewer-pipeline-construction', label: 'Sewer Pipeline Execution' },
+      { to: '/services/water-supply-pipeline-construction', label: 'Water Pipeline Construction' },
       { to: '/services/manhole-construction-and-installation', label: 'Manhole Construction' },
-      { to: '/materials', label: 'Construction Material Supply' },
+      { to: '/services/construction-material-supply', label: 'Construction Material Supply' },
     ],
   },
   { to: '/projects', label: 'Projects' },
-  { to: '/capabilities', label: 'Execution Capabilities' },
-  { to: '/qhse', label: 'Quality & Safety' },
+  { to: '/about', label: 'About Us' },
+  { to: '/capabilities', label: 'Capabilities' },
   { to: '/credentials', label: 'Credentials' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/contact', label: 'Contact Us' },
@@ -110,9 +110,9 @@ export default function Navbar() {
             const isActive =
               item.to === '/'
                 ? location.pathname === '/'
-                : item.to === '/expertise'
-                ? location.pathname.startsWith('/expertise') ||
-                  location.pathname.startsWith('/services')
+                : item.to === '/services'
+                ? location.pathname.startsWith('/services') ||
+                  location.pathname.startsWith('/expertise')
                 : item.to === '/credentials'
                 ? location.pathname.startsWith('/credentials') ||
                   location.pathname.startsWith('/certifications')

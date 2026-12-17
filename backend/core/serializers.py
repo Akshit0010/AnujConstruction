@@ -113,7 +113,7 @@ class PublicSiteSettingsSerializer(serializers.ModelSerializer):
         ]
 
     def get_hero_banner_url(self, obj):
-        return _file_url(obj.hero_banner) or '/site-photos/IMG_20231125_110509.webp'
+        return _file_url(obj.hero_banner) or '/images/hero-infrastructure.webp'
 
     def get_company_logo_url(self, obj):
         return _file_url(obj.company_logo)
@@ -269,7 +269,7 @@ class AdminSiteSettingsSerializer(serializers.ModelSerializer):
         ]
 
     def get_hero_banner_url(self, obj):
-        return _file_url(obj.hero_banner) or '/site-photos/IMG_20231125_110509.webp'
+        return _file_url(obj.hero_banner) or '/images/hero-infrastructure.webp'
 
     def get_company_logo_url(self, obj):
         return _file_url(obj.company_logo)
@@ -298,7 +298,7 @@ class PublicServiceSerializer(serializers.ModelSerializer):
         ]
 
     def get_image_url(self, obj):
-        return _file_url(obj.image) or obj.default_image_path or '/site-photos/IMG_20250205_154337.webp'
+        return _file_url(obj.image) or obj.default_image_path or '/images/service-sewer-pipeline.webp'
 
     def get_scope_of_work(self, obj):
         base = list(obj.scope_of_work or [])
@@ -330,7 +330,7 @@ class ServiceSerializer(serializers.ModelSerializer):
         ]
 
     def get_image_url(self, obj):
-        return _file_url(obj.image) or obj.default_image_path or '/site-photos/IMG_20250205_154337.webp'
+        return _file_url(obj.image) or obj.default_image_path or '/images/service-sewer-pipeline.webp'
 
 
 class ProjectPhotoSerializer(serializers.ModelSerializer):

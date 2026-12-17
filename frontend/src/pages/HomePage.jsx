@@ -136,23 +136,21 @@ export default function HomePage() {
               },
               {
                 icon: BadgeCheck,
-                title: 'Udyam Registered',
+                title: 'MSME / Udyam Registered',
                 subtitle:
                   settings.show_udyam_publicly && settings.udyam_number
-                    ? settings.udyam_number
-                    : 'Ministry of MSME Registered',
+                    ? `${settings.udyam_number} • ${settings.udyam_classification || 'Micro Enterprise'}`
+                    : 'Micro Enterprise (Ministry of MSME)',
               },
               {
                 icon: Building2,
-                title: settings.udyam_classification || 'Micro Enterprise',
-                subtitle: `${settings.constitution_of_business || 'Proprietorship'} • FY ${
-                  settings.udyam_classification_year || '2026-27'
-                }`,
+                title: 'Infrastructure Execution Capability',
+                subtitle: 'Sewer, Waterline & Manhole Construction',
               },
               {
                 icon: CalendarCheck2,
-                title: `Established Since ${settings.established_year || '2023'}`,
-                subtitle: settings.established_date_text || '22 May 2023',
+                title: 'Contracting & Material Supply',
+                subtitle: `Project Execution Since ${settings.established_year || '2023'}`,
               },
             ].map((badge, idx) => {
               const BadgeIcon = badge.icon;
@@ -236,32 +234,25 @@ export default function HomePage() {
             </SlideReveal>
 
             <SlideReveal direction="right" className="lg:col-span-6">
-              <div className="bg-[#0B1F3A] rounded-sm overflow-hidden border border-slate-200 shadow-sm p-3 sm:p-4">
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="relative aspect-[3/4] rounded-sm overflow-hidden group bg-[#07162B]">
-                    <ClipRevealImage
-                      src="/site-photos/IMG20230611113330.webp"
-                      alt="Deep shaft pipeline lowering inside steel sheet shoring"
-                      className="w-full h-full"
-                      imgClassName="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="relative aspect-[3/4] rounded-sm overflow-hidden group bg-[#07162B]">
-                    <ClipRevealImage
-                      src="/site-photos/IMG_20250205_154337.webp"
-                      alt="Underground pipe rigging and installation team inside trench"
-                      className="w-full h-full"
-                      imgClassName="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
+              <div className="bg-[#0B1F3A] rounded-sm overflow-hidden border border-slate-200 shadow-sm">
+                <div className="relative aspect-[16/10] overflow-hidden group bg-[#07162B]">
+                  <ClipRevealImage
+                    src="/images/supporting-engineers.webp"
+                    alt="Illustrative civil engineers reviewing pipeline alignment plans at construction corridor"
+                    className="w-full h-full"
+                    imgClassName="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute bottom-3 right-3 bg-[#0B1F3A]/85 text-slate-200 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-sm">
+                    Illustrative Visual
+                  </span>
                 </div>
-                <div className="text-white pt-4 px-2 pb-1 flex items-center justify-between gap-4">
+                <div className="text-white px-5 py-4 flex items-center justify-between gap-4">
                   <div>
                     <p className="text-xs uppercase tracking-wider text-[#F59E0B] font-bold">
                       {settings.tagline}
                     </p>
                     <p className="text-sm text-slate-200 mt-0.5">
-                      Mirzapur (Completed) &bull; Ayodhya (Ongoing)
+                      Sewer Pipelines &bull; Water Pipelines &bull; Manholes &bull; Material Supply
                     </p>
                   </div>
                   <Building2 className="h-6 w-6 text-[#F59E0B] shrink-0" />
@@ -289,12 +280,13 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {/* Top 3 Prominent Core Services: Sewer Pipeline, Water Pipeline, Manhole Construction */}
+          {/* Top 4 Core Services: Sewer Pipeline, Water Pipeline, Manhole Construction, Material Supply */}
           {(() => {
             const spotlightSlugs = [
               'sewer-pipeline-construction',
               'water-supply-pipeline-construction',
               'manhole-construction-and-installation',
+              'construction-material-supply',
             ];
             const spotlightServices = spotlightSlugs
               .map((s) => services.find((item) => item.slug === s))
@@ -305,7 +297,7 @@ export default function HomePage() {
 
             return (
               <div className="space-y-8">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   {spotlightServices.map((svc, idx) => {
                     const Icon = SERVICE_ICONS[idx % SERVICE_ICONS.length];
                     return (
@@ -323,30 +315,33 @@ export default function HomePage() {
                         <article className="group relative bg-white border-2 border-[#0B1F3A]/15 hover:border-[#F59E0B] rounded-sm overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full hover:-translate-y-1.5">
                           <span className="absolute top-0 left-0 right-0 h-[3px] bg-[#F59E0B] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 z-20" />
 
-                          <div className="relative aspect-[4/5] overflow-hidden bg-[#07162B]">
+                          <div className="relative aspect-[16/10] overflow-hidden bg-[#07162B]">
                             <img
                               src={svc.image_url}
-                              alt={svc.title}
+                              alt={`${svc.title} — illustrative civil engineering visual`}
                               loading="lazy"
                               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                             />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/75 via-[#0B1F3A]/15 to-transparent opacity-65 group-hover:opacity-85 transition-opacity duration-300" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/80 via-[#0B1F3A]/15 to-transparent opacity-70 group-hover:opacity-85 transition-opacity duration-300" />
                             <span className="absolute top-3 left-3 bg-[#F59E0B] text-[#0B1F3A] text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-sm">
-                              Core Specialization
+                              Core Service
                             </span>
-                            <div className="absolute bottom-3 left-4 h-10 w-10 rounded-sm bg-[#0B1F3A]/90 border border-[#F59E0B]/60 text-[#F59E0B] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                              <Icon className="h-5 w-5" />
+                            <span className="absolute top-3 right-3 bg-[#0B1F3A]/80 text-slate-200 text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-sm">
+                              Illustrative
+                            </span>
+                            <div className="absolute bottom-3 left-4 h-9 w-9 rounded-sm bg-[#0B1F3A]/90 border border-[#F59E0B]/60 text-[#F59E0B] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                              <Icon className="h-4 w-4" />
                             </div>
                           </div>
 
-                          <div className="p-6 flex-1 flex flex-col">
-                            <h3 className="font-heading text-xl font-bold text-[#0B1F3A] group-hover:text-[#153159] transition-colors">
+                          <div className="p-5 flex-1 flex flex-col">
+                            <h3 className="font-heading text-lg font-bold text-[#0B1F3A] group-hover:text-[#153159] transition-colors">
                               {svc.title}
                             </h3>
-                            <p className="mt-2.5 text-sm text-slate-600 leading-relaxed flex-1">
+                            <p className="mt-2 text-sm text-slate-600 leading-relaxed flex-1">
                               {svc.short_description}
                             </p>
-                            <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
+                            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
                               <Link
                                 to={`/services/${svc.slug}`}
                                 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B1F3A] hover:text-[#D97706]"
@@ -369,7 +364,7 @@ export default function HomePage() {
                 </div>
 
                 {otherServices.length > 0 && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                     {otherServices.map((svc, idx) => {
                       const Icon = SERVICE_ICONS[(idx + 3) % SERVICE_ICONS.length];
                       return (
@@ -386,10 +381,10 @@ export default function HomePage() {
                         >
                           <article className="group relative bg-white border border-slate-200 hover:border-[#0B1F3A]/40 rounded-sm overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col h-full hover:-translate-y-1">
                             <span className="absolute top-0 left-0 right-0 h-[3px] bg-[#F59E0B] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 z-20" />
-                            <div className="relative aspect-[4/5] overflow-hidden bg-[#07162B]">
+                            <div className="relative aspect-[16/10] overflow-hidden bg-[#07162B]">
                               <img
                                 src={svc.image_url}
-                                alt={svc.title}
+                                alt={`${svc.title} — illustrative service visual`}
                                 loading="lazy"
                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                               />
@@ -503,7 +498,7 @@ export default function HomePage() {
                         </span>
                         <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
                           <Camera className="h-3.5 w-3.5 text-[#F59E0B]" />
-                          Site Photos Assigned via Admin
+                          Actual Site Portfolio Below
                         </span>
                       </div>
                     )}
@@ -564,20 +559,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Authentic Site Execution Photo Gallery Preview */}
+      {/* Authentic Site Execution Photo Gallery Preview (Actual Project Photos Only) */}
       {galleryPhotos.length > 0 && (
         <section className="py-16 lg:py-24 bg-[#F4F6F8] border-t border-slate-200">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
               <SectionHeading
-                eyebrow="Authentic Site Documentation"
-                title="Real Projects. Proven Execution."
+                eyebrow="Real Mirzapur & Ayodhya Work"
+                title="Actual Project Site Photography"
+                subtitle="Unedited site photographs executed by Anuj Construction across sewer pipeline, waterline, trench excavation, and manhole works."
               />
               <Link
                 to="/gallery"
-                className="group inline-flex items-center gap-2 text-sm font-bold text-[#0B1F3A] hover:text-[#D97706]"
+                className="group inline-flex items-center gap-2 text-sm font-bold text-[#0B1F3A] hover:text-[#D97706] shrink-0"
               >
-                <span>Open Full Site Gallery</span>
+                <span>Open Full Project Gallery</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
@@ -602,14 +598,17 @@ export default function HomePage() {
                         : undefined
                     }
                     sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 240px"
-                    alt={photo.title}
+                    alt={`Actual Project Photo — ${photo.title}`}
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/90 via-transparent to-transparent flex flex-col justify-end p-3.5">
+                  <span className="absolute top-2.5 left-2.5 bg-emerald-600/95 text-white text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-sm shadow-xs">
+                    Actual Project Photo
+                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/95 via-transparent to-transparent flex flex-col justify-end p-3.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[10px] font-bold uppercase tracking-wider text-[#F59E0B]">
-                        {photo.category_display}
+                        {photo.work_tag || photo.category_display}
                       </span>
                       <ZoomIn className="h-3.5 w-3.5 text-white/80 opacity-0 group-hover:opacity-100 transition-opacity" />
                     </div>
@@ -675,15 +674,16 @@ export default function HomePage() {
 
           {/* Construction Material Supply Showcase */}
           <div className="bg-white border border-slate-200 rounded-sm overflow-hidden shadow-xs grid grid-cols-1 lg:grid-cols-12 items-center">
-            <SlideReveal direction="left" className="lg:col-span-5 bg-[#07162B] p-4 flex justify-center">
-              <div className="w-full max-w-[340px] aspect-[3/4] rounded-sm overflow-hidden">
-                <ClipRevealImage
-                  src="/site-photos/IMG20230608100457.webp"
-                  alt="Excavator and material handling at active utility trench corridor"
-                  className="w-full h-full"
-                  imgClassName="w-full h-full object-cover"
-                />
-              </div>
+            <SlideReveal direction="left" className="lg:col-span-5 relative h-full min-h-[280px] bg-[#07162B]">
+              <ClipRevealImage
+                src="/images/service-materials.webp"
+                alt="Illustrative construction aggregate, coarse sand, GSB, and stone dust stockpiles"
+                className="w-full h-full"
+                imgClassName="w-full h-full object-cover"
+              />
+              <span className="absolute bottom-3 left-3 bg-[#0B1F3A]/85 text-slate-200 text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-sm">
+                Illustrative Visual
+              </span>
             </SlideReveal>
             <SlideReveal direction="right" className="lg:col-span-7 p-8 lg:p-10">
               <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#F59E0B]">

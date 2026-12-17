@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /django-admin/
+Disallow: /api/admin/
+Sitemap: https://www.anujconstruction.in/sitemap.xml

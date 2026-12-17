@@ -83,13 +83,16 @@ export default function ServicesPage() {
                     <article className="group relative bg-white border border-slate-200 hover:border-[#0B1F3A]/40 rounded-sm overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col h-full hover:-translate-y-1">
                       <span className="absolute top-0 left-0 right-0 h-[3px] bg-[#F59E0B] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 z-20" />
 
-                      <div className="relative aspect-[4/5] overflow-hidden bg-[#07162B]">
+                      <div className="relative aspect-[16/10] overflow-hidden bg-[#07162B]">
                         <img
                           src={svc.image_url}
-                          alt={svc.title}
+                          alt={`${svc.title} — illustrative infrastructure service visual`}
                           loading="lazy"
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                         />
+                        <span className="absolute top-3 right-3 bg-[#0B1F3A]/80 text-slate-200 text-[9px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-sm">
+                          Illustrative
+                        </span>
                         <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/70 via-[#0B1F3A]/10 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
                         <div className="absolute bottom-3 left-4 h-9 w-9 rounded-sm bg-[#0B1F3A]/90 border border-[#F59E0B]/50 text-[#F59E0B] flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
                           <Icon className="h-4 w-4" />

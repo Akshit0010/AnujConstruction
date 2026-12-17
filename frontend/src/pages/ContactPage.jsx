@@ -66,6 +66,20 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
           {/* Contact Information */}
           <SlideReveal direction="left" className="lg:col-span-5 space-y-6">
+            <div className="bg-[#0B1F3A] border border-slate-200 rounded-sm overflow-hidden shadow-xs">
+              <div className="relative aspect-[16/9] overflow-hidden">
+                <img
+                  src="/images/supporting-machinery.webp"
+                  alt="Illustrative civil infrastructure construction corridor and utility pipeline staging"
+                  loading="lazy"
+                  className="w-full h-full object-cover opacity-90"
+                />
+                <span className="absolute bottom-2.5 right-2.5 bg-[#0B1F3A]/85 text-slate-200 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-sm">
+                  Illustrative Visual
+                </span>
+              </div>
+            </div>
+
             <div className="bg-white border border-slate-200 rounded-sm p-7 space-y-5 shadow-xs">
               <h2 className="font-heading text-xl font-bold text-[#0B1F3A]">
                 Corporate Desk

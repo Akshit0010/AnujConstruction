@@ -37,10 +37,10 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS('ANUJ CONSTRUCTION B2B seed data applied.'))
 
     def _seed_site_settings(self):
-        new_headline = 'Your Trusted Partner in Infrastructure Execution'
+        new_headline = 'Reliable Infrastructure & Pipeline Construction Solutions'
         new_desc = (
-            'Specializing in Sewerage Networks, Water Supply Pipelines, Manhole '
-            'Construction and Underground Infrastructure Execution.'
+            'Specializing in sewer pipelines, water pipelines, manhole construction '
+            'and construction material supply.'
         )
         new_tagline = 'Building Infrastructure. Engineering Progress.'
         new_positioning = 'Infrastructure Execution & Subcontracting Partner'
@@ -172,7 +172,7 @@ class Command(BaseCommand):
                     'Backfilling, compaction, and surface restoration',
                 ],
                 'optional_capabilities': [],
-                'default_image_path': '/site-photos/IMG_20261015_165311694.webp',
+                'default_image_path': '/images/service-sewer-pipeline.webp',
                 'is_published': True,
                 'is_optional': False,
                 'display_order': 1,
@@ -196,7 +196,7 @@ class Command(BaseCommand):
                     'Hydrostatic pressure testing coordination and flushing readiness',
                 ],
                 'optional_capabilities': [],
-                'default_image_path': '/site-photos/IMG_20250205_154337.webp',
+                'default_image_path': '/images/service-water-pipeline.webp',
                 'is_published': True,
                 'is_optional': False,
                 'display_order': 2,
@@ -224,7 +224,7 @@ class Command(BaseCommand):
                     {'label': 'Sewer pipeline connectivity', 'is_published': False},
                     {'label': 'Manhole finishing works', 'is_published': False},
                 ],
-                'default_image_path': '/site-photos/IMG20230608100457.webp',
+                'default_image_path': '/images/service-manhole-construction.webp',
                 'is_published': True,
                 'is_optional': False,
                 'display_order': 3,
@@ -247,7 +247,7 @@ class Command(BaseCommand):
                     'Hoisting, pipe clamping, and invert-level alignment',
                 ],
                 'optional_capabilities': [],
-                'default_image_path': '/site-photos/IMG20230611113330.webp',
+                'default_image_path': '/images/supporting-machinery.webp',
                 'is_published': True,
                 'is_optional': False,
                 'display_order': 4,
@@ -271,7 +271,7 @@ class Command(BaseCommand):
                     'Utility crossing protection and corridor traffic barricading',
                 ],
                 'optional_capabilities': [],
-                'default_image_path': '/site-photos/IMG_20250205_154337.webp',
+                'default_image_path': '/images/service-water-pipeline.webp',
                 'is_published': True,
                 'is_optional': False,
                 'display_order': 5,
@@ -294,7 +294,7 @@ class Command(BaseCommand):
                     'Integrated bulk material logistics for uninterrupted site progress',
                 ],
                 'optional_capabilities': [],
-                'default_image_path': '/site-photos/IMG_20231125_110509.webp',
+                'default_image_path': '/images/supporting-engineers.webp',
                 'is_published': True,
                 'is_optional': False,
                 'display_order': 6,
@@ -319,7 +319,7 @@ class Command(BaseCommand):
                     'White and black stone dust matched to site laying schedules',
                 ],
                 'optional_capabilities': [],
-                'default_image_path': '/site-photos/IMG_20231125_110509.webp',
+                'default_image_path': '/images/service-materials.webp',
                 'is_published': True,
                 'is_optional': False,
                 'display_order': 7,
@@ -342,7 +342,7 @@ class Command(BaseCommand):
                     'Dedicated site supervisors and safety coordination',
                 ],
                 'optional_capabilities': [],
-                'default_image_path': '/site-photos/IMG20230608100457.webp',
+                'default_image_path': '/images/supporting-machinery.webp',
                 'is_published': True,
                 'is_optional': False,
                 'display_order': 8,
@@ -359,7 +359,7 @@ class Command(BaseCommand):
                 ),
                 'scope_of_work': [],
                 'optional_capabilities': [],
-                'default_image_path': '/site-photos/IMG_20261015_165311694.webp',
+                'default_image_path': '/images/service-sewer-pipeline.webp',
                 'is_published': False,
                 'is_optional': True,
                 'display_order': 9,
