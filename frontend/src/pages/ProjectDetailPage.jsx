@@ -14,18 +14,35 @@ export default function ProjectDetailPage() {
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
+    const normalizedSlug = (slug || '').replace(/\/+$/, '').toLowerCase();
+    const SLUG_ALIASES = {
+      'mirzapur-project': 'mirzapur-infrastructure-project',
+      mirzapur: 'mirzapur-infrastructure-project',
+      'ayodhya-project': 'ayodhya-pipeline-project',
+      ayodhya: 'ayodhya-pipeline-project',
+    };
+    const canonicalSlug = SLUG_ALIASES[normalizedSlug] || normalizedSlug;
+
+    const findFallback = () =>
+      FALLBACK_PROJECTS.find(
+        (p) => p.slug === normalizedSlug || p.slug === canonicalSlug
+      );
+
     setLoading(true);
     setNotFound(false);
-    Promise.all([api.getProject(slug), api.getProjects()])
+    Promise.all([
+      api.getProject(canonicalSlug).catch(() => null),
+      api.getProjects().catch(() => null),
+    ])
       .then(([proj, all]) => {
-        setProject(proj);
-        setRelated(all.filter((item) => item.slug !== slug));
-      })
-      .catch(() => {
-        const fb = FALLBACK_PROJECTS.find((p) => p.slug === slug);
-        if (fb) {
-          setProject(fb);
-          setRelated(FALLBACK_PROJECTS.filter((p) => p.slug !== slug));
+        const validProj =
+          proj && typeof proj === 'object' && proj.slug ? proj : findFallback();
+        const allList =
+          Array.isArray(all) && all.length > 0 ? all : FALLBACK_PROJECTS;
+
+        if (validProj) {
+          setProject(validProj);
+          setRelated(allList.filter((item) => item.slug !== validProj.slug));
         } else {
           setNotFound(true);
         }
@@ -152,19 +169,27 @@ export default function ProjectDetailPage() {
                 />
               </div>
             ) : (
-              <div className="rounded-sm border border-[#0B1F3A]/15 bg-[#F4F6F8] p-6 flex items-center gap-4">
-                <div className="h-12 w-12 rounded-sm bg-[#0B1F3A] text-[#F59E0B] flex items-center justify-center shrink-0">
-                  <ImageIcon className="h-6 w-6" />
+              <div className="rounded-sm border border-[#0B1F3A]/15 bg-[#F4F6F8] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <div className="h-12 w-12 rounded-sm bg-[#0B1F3A] text-[#F59E0B] flex items-center justify-center shrink-0">
+                    <ImageIcon className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <p className="font-heading text-sm font-bold text-[#0B1F3A]">
+                      {project.category} &bull; {project.location}
+                    </p>
+                    <p className="text-xs text-slate-600 mt-0.5">
+                      Explore verified site execution photographs in our Mirzapur &amp; Ayodhya photo gallery.
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="font-heading text-sm font-bold text-[#0B1F3A]">
-                    Project Photographs Pending Admin Assignment
-                  </p>
-                  <p className="text-xs text-slate-600 mt-0.5">
-                    Administrators can assign verified photographs from the Site Gallery to this case study in{' '}
-                    <strong>/admin/</strong> without mislabeling unverified sites.
-                  </p>
-                </div>
+                <Link
+                  to="/gallery"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B1F3A] hover:text-[#D97706] shrink-0"
+                >
+                  <span>View Gallery</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
             )}
 
@@ -261,9 +286,19 @@ export default function ProjectDetailPage() {
                   ))}
                 </div>
               ) : (
-                <div className="border border-dashed border-slate-300 rounded-sm p-8 text-center text-sm text-slate-500 flex flex-col items-center gap-2">
-                  <ImageIcon className="h-6 w-6 text-slate-400" />
-                  <span>No project photographs uploaded yet. Administrators can upload site photos from /admin/.</span>
+                <div className="border border-slate-200 bg-[#F4F6F8] rounded-sm p-6 text-center text-sm text-slate-600 flex flex-col items-center gap-3">
+                  <ImageIcon className="h-6 w-6 text-[#F59E0B]" />
+                  <span>
+                    View verified site execution photography from Mirzapur &amp; Ayodhya in our
+                    project gallery.
+                  </span>
+                  <Link
+                    to="/gallery"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0B1F3A] hover:text-[#D97706]"
+                  >
+                    <span>Open Site Photo Gallery</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
                 </div>
               )}
             </div>
@@ -295,12 +330,12 @@ export default function ProjectDetailPage() {
                   </a>
                 )}
                 <Link
-                  to={`/partner-with-us?scope=${encodeURIComponent(
-                    `Similar package to ${project.title}`
+                  to={`/partner-with-us?intent=tender&scope=${encodeURIComponent(
+                    `Tender Invitation: ${project.title}`
                   )}`}
                   className="w-full inline-flex items-center justify-center gap-2 bg-[#F59E0B] hover:bg-[#D97706] text-[#0B1F3A] font-bold text-sm px-5 py-3 rounded-sm transition-colors"
                 >
-                  <span>Discuss a Similar Work Package</span>
+                  <span>Invite Us for a Tender</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

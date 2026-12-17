@@ -60,9 +60,16 @@ async function request(path, options = {}) {
   }
 
   const contentType = response.headers.get('content-type') || '';
-  const data = contentType.includes('application/json')
-    ? await response.json()
-    : await response.text();
+  if (!contentType.includes('application/json')) {
+    const text = await response.text();
+    const err = new Error(
+      response.ok ? 'Expected JSON response from API' : 'Request failed'
+    );
+    err.status = response.status;
+    err.data = text;
+    throw err;
+  }
+  const data = await response.json();
 
   if (!response.ok) {
     const err = new Error(

@@ -12,13 +12,20 @@ export default function ServiceDetailPage() {
   const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
+    const normalizedSlug = (slug || '').replace(/\/+$/, '').toLowerCase();
     setLoading(true);
     setNotFound(false);
     api
-      .getService(slug)
-      .then(setService)
+      .getService(normalizedSlug)
+      .then((svc) => {
+        if (svc && typeof svc === 'object' && svc.slug) {
+          setService(svc);
+          return;
+        }
+        throw new Error('Invalid service payload');
+      })
       .catch(() => {
-        const found = FALLBACK_SERVICES.find((s) => s.slug === slug);
+        const found = FALLBACK_SERVICES.find((s) => s.slug === normalizedSlug);
         if (found) {
           setService({
             ...found,
