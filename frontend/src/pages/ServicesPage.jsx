@@ -130,7 +130,7 @@ export default function ServicesPage() {
                             to={`/contact?service=${encodeURIComponent(svc.title)}#quote-form`}
                             className="bg-[#F59E0B] hover:bg-[#D97706] text-[#0B1F3A] text-xs font-bold px-3.5 py-2 rounded-sm transition-colors"
                           >
-                            Request a Quote
+                            Tender Invitation
                           </Link>
                         </div>
                       </div>

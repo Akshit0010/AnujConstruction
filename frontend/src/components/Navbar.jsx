@@ -205,7 +205,7 @@ export default function Navbar() {
               to="/partner-with-us"
               className="group inline-flex items-center gap-1.5 bg-[#F59E0B] hover:bg-[#D97706] text-[#0B1F3A] font-bold text-xs px-4 py-2.5 rounded-sm transition-colors shadow-xs whitespace-nowrap"
             >
-              <span>Partner With Us</span>
+              <span>Tender Invitation</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
           </motion.div>
@@ -302,7 +302,7 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}
                   className="inline-flex items-center justify-center gap-2 bg-[#F59E0B] text-[#0B1F3A] font-bold text-xs px-4 py-3 rounded-sm"
                 >
-                  <span>Partner With Us</span>
+                  <span>Tender Invitation</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>

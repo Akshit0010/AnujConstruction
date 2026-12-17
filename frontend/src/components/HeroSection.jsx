@@ -123,11 +123,11 @@ export default function HeroSection() {
 
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
-                to="/contact#quote-form"
+                to="/partner-with-us?intent=tender"
                 className="inline-flex items-center gap-2 border border-white/60 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm px-6 py-3.5 rounded-sm transition-colors"
               >
                 <FileText className="h-4 w-4 text-[#F59E0B]" />
-                <span>Request a Quote</span>
+                <span>Invite Us for a Tender</span>
               </Link>
             </motion.div>
 

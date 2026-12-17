@@ -746,6 +746,17 @@ class AdminJobApplicationSerializer(serializers.ModelSerializer):
 class PublicBusinessEnquirySerializer(serializers.ModelSerializer):
     # Hidden honeypot field to trap automated spam bots
     website = serializers.CharField(required=False, allow_blank=True, write_only=True)
+    enquiry_type = serializers.ChoiceField(
+        choices=BusinessEnquiry.ENQUIRY_TYPE_CHOICES,
+        required=False,
+        default=BusinessEnquiry.TYPE_TENDER,
+    )
+    required_service = serializers.CharField(
+        required=False,
+        allow_blank=True,
+        default='Tender Invitation',
+    )
+    message = serializers.CharField(required=False, allow_blank=True, default='')
 
     class Meta:
         model = BusinessEnquiry
@@ -792,9 +803,12 @@ class PublicBusinessEnquirySerializer(serializers.ModelSerializer):
             raise serializers.ValidationError('Please enter a valid project location.')
         return cleaned
 
+    def validate_required_service(self, value):
+        return (value or '').strip() or 'Tender Invitation'
+
     def validate_message(self, value):
-        cleaned = value.strip()
-        if len(cleaned) < 10:
+        cleaned = (value or '').strip()
+        if cleaned and len(cleaned) < 10:
             raise serializers.ValidationError(
                 'Please provide at least 10 characters describing your project or tender requirements.'
             )
@@ -808,6 +822,15 @@ class PublicBusinessEnquirySerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         validated_data.pop('website', None)
+        if not validated_data.get('enquiry_type'):
+            validated_data['enquiry_type'] = BusinessEnquiry.TYPE_TENDER
+        if not validated_data.get('required_service'):
+            validated_data['required_service'] = 'Tender Invitation'
+        if not validated_data.get('message'):
+            validated_data['message'] = (
+                f"Tender Invitation received from {validated_data['full_name']} "
+                f"({validated_data['project_location']})."
+            )
         return super().create(validated_data)
 
 

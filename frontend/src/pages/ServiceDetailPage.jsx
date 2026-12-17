@@ -126,7 +126,7 @@ export default function ServiceDetailPage() {
               <div className="bg-[#F4F6F8] border border-slate-200 rounded-sm p-5 text-sm text-slate-600">
                 Specific technical sub-capabilities and project-wise specifications are
                 published here upon confirmation by the firm administrator. Use{' '}
-                <strong>Request a Quote</strong> to share your project drawings or tender scope.
+                <strong>Tender Invitation</strong> to share your contact details and location.
               </div>
             )}
           </div>
@@ -134,17 +134,17 @@ export default function ServiceDetailPage() {
           <div className="lg:col-span-5">
             <div className="sticky top-28 bg-[#F4F6F8] border border-slate-200 rounded-sm p-7 space-y-5">
               <h3 className="font-heading text-xl font-bold text-[#0B1F3A]">
-                Engage Us for {service.title}
+                Invite Us for {service.title}
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Share your project location, pipeline diameters or civil bill-of-quantities
-                details to receive a formal contracting or subcontracting quotation.
+                Submit your Name, Mobile No, Email, and Location to invite Anuj Construction for a
+                tender.
               </p>
               <Link
                 to={`/contact?service=${encodeURIComponent(service.title)}#quote-form`}
                 className="w-full inline-flex items-center justify-center gap-2 bg-[#F59E0B] hover:bg-[#D97706] text-[#0B1F3A] font-bold text-sm px-6 py-3.5 rounded-sm transition-colors"
               >
-                <span>Request a Quote</span>
+                <span>Tender Invitation</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <div className="pt-4 border-t border-slate-200 text-xs text-slate-500">

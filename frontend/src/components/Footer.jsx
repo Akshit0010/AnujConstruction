@@ -71,7 +71,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/partner-with-us" className="hover:text-[#F59E0B] transition-colors">
-                  Partner With Us
+                  Tender Invitation
                 </Link>
               </li>
               <li>
@@ -182,10 +182,10 @@ export default function Footer() {
               </li>
             </ul>
             <Link
-              to="/contact#quote-form"
+              to="/partner-with-us?intent=tender"
               className="group inline-flex items-center gap-1.5 bg-[#F59E0B] hover:bg-[#D97706] text-[#0B1F3A] font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-sm transition-colors"
             >
-              <span>Request a Quote</span>
+              <span>Tender Invitation</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>

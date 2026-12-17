@@ -831,9 +831,13 @@ export default function HomePage() {
               direction="right"
               className="lg:col-span-7 bg-white border border-slate-200 rounded-sm p-6 sm:p-8 shadow-xs"
             >
-              <h3 className="font-heading text-xl font-bold text-[#0B1F3A] mb-5">
-                Request a Project or Material Quotation
+              <h3 className="font-heading text-xl font-bold text-[#0B1F3A] mb-1.5">
+                Tender Invitation
               </h3>
+              <p className="text-sm text-slate-600 mb-5">
+                Share your Name, Mobile No, Email, and Location to invite Anuj Construction for a
+                tender.
+              </p>
               <EnquiryForm compact />
             </SlideReveal>
           </div>

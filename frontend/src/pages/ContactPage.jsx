@@ -42,18 +42,18 @@ export default function ContactPage() {
   return (
     <>
       <SeoHead
-        title="Contact Us & Request a Quote"
-        description="Contact Anuj Construction for sewer pipeline construction, water pipeline contracting, subcontracting partnerships, and construction material quotations."
+        title="Contact Us & Tender Invitation"
+        description="Contact Anuj Construction for tender invitations across sewer pipeline construction, water pipeline contracting, manhole construction, and material supply."
         path="/contact"
       />
 
       <section className="bg-[#0B1F3A] text-white py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
-            Tenders, Contracts &amp; Quotations
+            Tender Invitations &amp; Office Contact
           </p>
           <h1 className="mt-2 font-heading text-3xl sm:text-5xl font-extrabold">
-            Contact Us &amp; Request a Quote
+            Contact Us &amp; Tender Invitation
           </h1>
           <p className="mt-4 max-w-3xl text-slate-300 text-base sm:text-lg leading-relaxed">
             Connect with Anuj Construction for infrastructure contracting packages, EPC
@@ -179,8 +179,7 @@ export default function ContactPage() {
                   <div className="flex items-start gap-2.5 bg-[#F4F6F8] border border-slate-200 p-3.5 rounded-sm text-xs text-slate-700">
                     <ShieldCheck className="h-4 w-4 text-[#F59E0B] shrink-0 mt-0.5" />
                     <span>
-                      Please submit your project location and scope through the Request a Quote
-                      form, or write to{' '}
+                      Please submit your details through the Tender Invitation form, or write to{' '}
                       <a
                         href="mailto:anujconstruction0@gmail.com"
                         className="font-semibold text-[#0B1F3A] hover:underline"
@@ -258,17 +257,17 @@ export default function ContactPage() {
             </div>
           </SlideReveal>
 
-          {/* Quote Form */}
+          {/* Tender Invitation Form */}
           <SlideReveal
             direction="right"
-            className="lg:col-span-7 bg-white border border-slate-200 rounded-sm p-6 sm:p-8 shadow-xs"
+            className="lg:col-span-7 bg-white border border-slate-200 rounded-sm p-6 sm:p-8 shadow-xs self-start"
           >
             <h2 className="font-heading text-2xl font-bold text-[#0B1F3A] mb-2">
-              Request a Quote / Business Enquiry
+              Tender Invitation
             </h2>
             <p className="text-sm text-slate-600 mb-6">
-              Share your infrastructure requirements, subcontracting scope, or material
-              supply schedule.
+              Enter your Name, Mobile No, Email, and Location to invite Anuj Construction for a
+              tender.
             </p>
             <EnquiryForm
               initialService={preselectedService}

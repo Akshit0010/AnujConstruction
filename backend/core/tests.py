@@ -188,6 +188,22 @@ class CorporatePlatformTests(TestCase):
         }, format='json')
         self.assertEqual(short_resp.status_code, status.HTTP_400_BAD_REQUEST)
 
+    def test_minimal_tender_invitation_four_fields(self):
+        mail.outbox.clear()
+        resp = self.client.post('/api/enquiries/', {
+            'full_name': 'Suresh Kumar',
+            'phone_number': '+91 9811223344',
+            'email': 'suresh.infra@example.com',
+            'project_location': 'Lucknow, Uttar Pradesh',
+        }, format='json')
+        self.assertEqual(resp.status_code, status.HTTP_201_CREATED)
+        enq = BusinessEnquiry.objects.get(id=resp.data['reference_id'])
+        self.assertEqual(enq.enquiry_type, BusinessEnquiry.TYPE_TENDER)
+        self.assertEqual(enq.required_service, 'Tender Invitation')
+        self.assertEqual(enq.project_location, 'Lucknow, Uttar Pradesh')
+        self.assertTrue(enq.email_sent)
+        self.assertEqual(len(mail.outbox), 2)
+
     @override_settings(
         EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend',
         EMAIL_HOST_USER='anujconstruction0@gmail.com',
