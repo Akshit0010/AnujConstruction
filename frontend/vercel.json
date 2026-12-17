@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!api/|media/|django-static/|django-admin/|site-photos/|images/|assets/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
