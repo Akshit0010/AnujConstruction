@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Info, X, ZoomIn } from 'lucide-react';
 import { api } from '../api/client';
 import SeoHead from '../components/SeoHead';
+import { FALLBACK_GALLERY_PHOTOS, FALLBACK_PROJECTS } from '../data/fallbackCatalog';
 
 const GALLERY_FILTERS = [
   { id: 'all', type: 'all', key: '', label: 'All Projects' },
@@ -41,15 +42,25 @@ export default function GalleryPage() {
   };
 
   useEffect(() => {
-    api.getProjects().then(setProjects).catch(() => {});
+    api
+      .getProjects()
+      .then((d) => setProjects(Array.isArray(d) ? d : FALLBACK_PROJECTS))
+      .catch(() => setProjects(FALLBACK_PROJECTS));
   }, []);
 
   useEffect(() => {
     setLoading(true);
     api
       .getGallery({ project: projectFilter, category: categoryFilter })
-      .then(setPhotos)
-      .catch(() => {})
+      .then((d) => setPhotos(Array.isArray(d) ? d : FALLBACK_GALLERY_PHOTOS))
+      .catch(() => {
+        const filtered = categoryFilter
+          ? FALLBACK_GALLERY_PHOTOS.filter((p) => p.category === categoryFilter)
+          : projectFilter
+          ? []
+          : FALLBACK_GALLERY_PHOTOS;
+        setPhotos(filtered);
+      })
       .finally(() => setLoading(false));
   }, [projectFilter, categoryFilter]);
 

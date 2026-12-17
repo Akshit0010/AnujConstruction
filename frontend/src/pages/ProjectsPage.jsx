@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Calendar, Camera, MapPin, Ruler } from 'lucide-react';
 import { api } from '../api/client';
 import SeoHead from '../components/SeoHead';
+import { FALLBACK_PROJECTS } from '../data/fallbackCatalog';
 import { ClipRevealImage } from '../components/motion/MotionPrimitives';
 
 const FILTERS = [
@@ -22,8 +23,14 @@ export default function ProjectsPage() {
     setLoading(true);
     api
       .getProjects(filter)
-      .then(setProjects)
-      .catch(() => {})
+      .then((d) => setProjects(Array.isArray(d) ? d : FALLBACK_PROJECTS))
+      .catch(() => {
+        setProjects(
+          filter
+            ? FALLBACK_PROJECTS.filter((p) => p.status === filter)
+            : FALLBACK_PROJECTS
+        );
+      })
       .finally(() => setLoading(false));
   }, [filter]);
 

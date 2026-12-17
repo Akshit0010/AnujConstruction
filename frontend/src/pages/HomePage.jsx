@@ -28,6 +28,11 @@ import {
 } from 'lucide-react';
 import { api } from '../api/client';
 import { useSite } from '../context/SiteContext';
+import {
+  FALLBACK_GALLERY_PHOTOS,
+  FALLBACK_PROJECTS,
+  FALLBACK_SERVICES,
+} from '../data/fallbackCatalog';
 import SeoHead from '../components/SeoHead';
 import HeroSection from '../components/HeroSection';
 import AnimatedTimeline from '../components/AnimatedTimeline';
@@ -88,9 +93,18 @@ export default function HomePage() {
   const profileUrl = settings.company_profile_pdf_url || '/api/company-profile.pdf';
 
   useEffect(() => {
-    api.getServices().then(setServices).catch(() => {});
-    api.getProjects().then(setProjects).catch(() => {});
-    api.getGallery().then(setGalleryPhotos).catch(() => {});
+    api
+      .getServices()
+      .then((d) => setServices(Array.isArray(d) ? d : FALLBACK_SERVICES))
+      .catch(() => setServices(FALLBACK_SERVICES));
+    api
+      .getProjects()
+      .then((d) => setProjects(Array.isArray(d) ? d : FALLBACK_PROJECTS))
+      .catch(() => setProjects(FALLBACK_PROJECTS));
+    api
+      .getGallery()
+      .then((d) => setGalleryPhotos(Array.isArray(d) ? d : FALLBACK_GALLERY_PHOTOS))
+      .catch(() => setGalleryPhotos(FALLBACK_GALLERY_PHOTOS));
   }, []);
 
   return (

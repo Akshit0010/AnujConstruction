@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { api } from '../api/client';
 import SeoHead from '../components/SeoHead';
+import { FALLBACK_SERVICES } from '../data/fallbackCatalog';
 
 const SERVICE_ICONS = [Wrench, Layers, Truck, Building2, Compass, HardHat];
 
@@ -24,8 +25,8 @@ export default function ServicesPage() {
   useEffect(() => {
     api
       .getServices()
-      .then(setServices)
-      .catch(() => {})
+      .then((d) => setServices(Array.isArray(d) ? d : FALLBACK_SERVICES))
+      .catch(() => setServices(FALLBACK_SERVICES))
       .finally(() => setLoading(false));
   }, []);
 
