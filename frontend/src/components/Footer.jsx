@@ -160,17 +160,15 @@ export default function Footer() {
                     'Baraut, Baghpat, Uttar Pradesh – 250611'}
                 </span>
               </li>
-              {settings.phone_number && (
-                <li className="flex items-center gap-2.5">
-                  <Phone className="h-4 w-4 text-[#F59E0B] shrink-0" />
-                  <a
-                    href={`tel:${settings.phone_number.replace(/\s+/g, '')}`}
-                    className="hover:text-white"
-                  >
-                    {settings.phone_number}
-                  </a>
-                </li>
-              )}
+              <li className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 text-[#F59E0B] shrink-0" />
+                <a
+                  href={`tel:${(settings.phone_number || '+917451904068').replace(/\s+/g, '')}`}
+                  className="hover:text-white"
+                >
+                  {settings.phone_number || '+91 7451904068'}
+                </a>
+              </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-[#F59E0B] shrink-0" />
                 <a
